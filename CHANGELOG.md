@@ -1,6 +1,15 @@
 # Changelog
 
 
+## [1.2.5](https://github.com/dklesev/karpenter-provider-ssh/compare/v1.2.4...v1.2.5) (2026-12-01)
+
+
+### Dependencies
+
+* bump the k8s group with 4 updates ([#77](https://github.com/dklesev/karpenter-provider-ssh/issues/77)) ([a7bb016](https://github.com/dklesev/karpenter-provider-ssh/commit/a7bb0162aeb690b59530f14e3582af06a00f9805))
+* update golang:1.27.4 docker digest to 5f1b98f ([#75](https://github.com/dklesev/karpenter-provider-ssh/issues/75)) ([01fb0fe](https://github.com/dklesev/karpenter-provider-ssh/commit/01fb0fe51062d068190170847cf805653346da04))
+* update golang:1.27.4 docker digest to 6c84d96 ([#80](https://github.com/dklesev/karpenter-provider-ssh/issues/80)) ([53bf70e](https://github.com/dklesev/karpenter-provider-ssh/commit/53bf70ed41b8663b2459d3719f8e762e96cf4ce5))
+
 ## [1.2.4](https://github.com/dklesev/karpenter-provider-ssh/compare/v1.2.3...v1.2.4) (2026-11-22)
 
 
