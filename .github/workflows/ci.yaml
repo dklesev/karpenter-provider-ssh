@@ -194,5 +194,5 @@ jobs:
   # The image build itself is validated by security.yaml's image-scan job
   # (syft/grype need a built image anyway) — no separate build-only job here.
   # The `e2e` required-status exemption for feature PRs lives in
-  # e2e-exempt.yaml (pull_request_target — fork PRs get a read-only token
-  # under plain pull_request, which cannot write commit statuses).
+  # e2e-exempt.yaml (same-repo PRs only — fork PRs get a read-only token,
+  # which cannot write commit statuses).

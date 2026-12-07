@@ -151,8 +151,10 @@ No manual version edits, no manual tags. Manual publishing (emergency only):
 ### Running e2e on a feature PR
 
 Feature PRs do **not** run the kind suite (~15 min of runner time each); their
-`e2e` status is satisfied by `e2e-exempt.yaml`. When a PR touches the claim,
-join or leave paths, a maintainer runs the real thing by commenting:
+`e2e` status is satisfied by `e2e-exempt.yaml`. Fork PRs are the exception:
+their token is read-only, so `/e2e` (after review) is what satisfies it. When a
+PR touches the claim, join or leave paths, a maintainer runs the real thing by
+commenting:
 
 ```text
 /e2e
