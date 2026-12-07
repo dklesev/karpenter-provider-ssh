@@ -7,9 +7,8 @@ name: PR title
 # re-triggers the release gate (see release.yaml). Enforce the format where it
 # is authored rather than discovering it after the merge.
 #
-# pull_request_target so the check also reports on fork PRs: a plain
-# pull_request token is read-only there. Safe — there is no checkout and no PR
-# code runs; the action reads the title straight out of the event payload.
+# Plain pull_request: the job only reads, so a fork PR's read-only token is
+# enough, and GitHub blocks pull_request_target on public repos by default.
 #
 # Do NOT add this to the required checks on main: like ci.yaml it never fires
 # for the release PR (GITHUB_TOKEN pushes are recursion-guarded), and unlike
@@ -17,7 +16,7 @@ name: PR title
 # anyway, since release-please writes that title itself.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize]
 
 permissions:

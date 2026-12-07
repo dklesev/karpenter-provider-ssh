@@ -5,13 +5,14 @@ name: e2e exempt
 # need the context satisfied explicitly; maintainers can still comment `/e2e`
 # to run the real suite, and its result then overwrites this context.
 #
-# pull_request_target on purpose: fork PRs get a read-only GITHUB_TOKEN under
-# plain pull_request, which cannot write commit statuses. This is safe here
-# because the job never checks out or executes PR code — it is a single API
-# call against the base repository.
+# Plain pull_request: GitHub blocks pull_request_target on public repos by
+# default (enforced since 2026-12-02). Same-repo PRs, Dependabot and Renovate
+# included, get the statuses:write asked for below. Fork PRs only ever get a
+# read-only token, so the job skips them: their `e2e` stays missing until a
+# maintainer reviews the PR and comments `/e2e`.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -24,8 +25,11 @@ concurrency:
 jobs:
   exempt:
     name: e2e exempt (feature PR)
-    # The release-please PR is the one place the real suite is required.
-    if: ${{ !startsWith(github.event.pull_request.head.ref, 'release-please--') }}
+    # The release-please PR is the one place the real suite is required;
+    # fork PRs cannot write statuses (see above).
+    if: >-
+      !startsWith(github.event.pull_request.head.ref, 'release-please--') &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
