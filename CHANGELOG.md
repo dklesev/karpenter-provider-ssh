@@ -1,6 +1,14 @@
 # Changelog
 
 
+## [1.2.6](https://github.com/dklesev/karpenter-provider-ssh/compare/v1.2.5...v1.2.6) (2026-12-09)
+
+
+### Dependencies
+
+* update go toolchain to v1.27.5 ([#83](https://github.com/dklesev/karpenter-provider-ssh/issues/83)) ([7e00238](https://github.com/dklesev/karpenter-provider-ssh/commit/7e00238c3d7ded998ff50cd3c5b0e1eb172daab7))
+* update golang:1.27.5 docker digest to 6db9523 ([#85](https://github.com/dklesev/karpenter-provider-ssh/issues/85)) ([1cc6a02](https://github.com/dklesev/karpenter-provider-ssh/commit/1cc6a02f7de817a9e063f0dbd61d8b4229b2461e))
+
 ## [1.2.5](https://github.com/dklesev/karpenter-provider-ssh/compare/v1.2.4...v1.2.5) (2026-12-01)
 
 
