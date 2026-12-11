@@ -98,7 +98,7 @@ jobs:
           # releases included — Renovate does, in the same PR as the go line
           # (.github/renovate.json5).
           # renovate: datasource=github-releases depName=golangci/golangci-lint
-          version: v2.15.0
+          version: v2.16.0
 
       - name: shellcheck (shipped shell)
         # ubuntu-24.04 runners ship shellcheck. Files and severity live in the
