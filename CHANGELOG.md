@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [1.2.7](https://github.com/dklesev/karpenter-provider-ssh/compare/v1.2.6...v1.2.7) (2026-12-11)
+
+
+### Dependencies
+
+* update dependency golangci/golangci-lint to v2.16.0 ([#86](https://github.com/dklesev/karpenter-provider-ssh/issues/86)) ([d65b3e3](https://github.com/dklesev/karpenter-provider-ssh/commit/d65b3e31a581a1a6fb9e7ca06500f80192ca2d59))
+
 ## [1.2.6](https://github.com/dklesev/karpenter-provider-ssh/compare/v1.2.5...v1.2.6) (2026-12-09)
 
 
