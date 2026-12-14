@@ -6,14 +6,14 @@ require (
 	github.com/awslabs/operatorpkg v0.0.0-20261002163259-5e8ed3699dea
 	github.com/prometheus/client_golang v1.25.0
 	github.com/samber/lo v1.53.0
+	k8s.io/api v0.37.4
+	k8s.io/apimachinery v0.37.4
+	k8s.io/client-go v0.37.4
+	k8s.io/cluster-bootstrap v0.37.4
 	golang.org/x/crypto v0.61.0
-	k8s.io/api v0.37.3
-	k8s.io/apimachinery v0.37.3
-	k8s.io/client-go v0.37.3
-	k8s.io/cluster-bootstrap v0.37.3
 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
 	sigs.k8s.io/controller-runtime v0.25.3
-	sigs.k8s.io/karpenter v1.15.1
+	sigs.k8s.io/karpenter v1.15.2
 )
 
 require (
