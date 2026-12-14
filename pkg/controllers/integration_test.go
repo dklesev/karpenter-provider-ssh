@@ -94,12 +94,6 @@ func TestIntegrationZombieGuard(t *testing.T) {
 	if err := reconciler.Register(ctx, mgr); err != nil {
 		t.Fatalf("register: %v", err)
 	}
-	go func() {
-		if err := mgr.Start(ctx); err != nil {
-			t.Errorf("manager exited: %v", err)
-		}
-	}()
-
 	// direct (uncached) client for fixture setup and assertions
 	direct, err := client.New(cfg, client.Options{Scheme: clientgoscheme.Scheme})
 	if err != nil {
@@ -137,6 +131,14 @@ func TestIntegrationZombieGuard(t *testing.T) {
 	if err := direct.Status().Update(ctx, host); err != nil {
 		t.Fatal(err)
 	}
+
+	// Start only once the fixtures are seeded: a running probe would reconcile
+	// the fresh host and bump its resourceVersion before the status write above.
+	go func() {
+		if err := mgr.Start(ctx); err != nil {
+			t.Errorf("manager exited: %v", err)
+		}
+	}()
 
 	// stale-claim release → probe → zombie fence → leave → node delete → Available
 	err = wait.PollUntilContextTimeout(ctx, 500*time.Millisecond, 90*time.Second, true, func(ctx context.Context) (bool, error) {
