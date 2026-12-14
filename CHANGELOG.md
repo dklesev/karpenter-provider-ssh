@@ -1,6 +1,16 @@
 # Changelog
 
 
+## [1.2.7](https://github.com/dklesev/karpenter-provider-ssh/compare/v1.2.6...v1.2.7) (2026-12-14)
+
+
+### Dependencies
+
+* bump golang.org/x/crypto from 0.59.0 to 0.61.0 ([#91](https://github.com/dklesev/karpenter-provider-ssh/issues/91)) ([beee298](https://github.com/dklesev/karpenter-provider-ssh/commit/beee29862d05c5c71b2297a127a40bf7b92ebdea))
+* bump the k8s group with 5 updates ([#90](https://github.com/dklesev/karpenter-provider-ssh/issues/90)) ([bc34389](https://github.com/dklesev/karpenter-provider-ssh/commit/bc34389c0edbc466f953ca6dd265c4cfc6847a10))
+* update dependency golangci/golangci-lint to v2.16.0 ([#86](https://github.com/dklesev/karpenter-provider-ssh/issues/86)) ([d65b3e3](https://github.com/dklesev/karpenter-provider-ssh/commit/d65b3e31a581a1a6fb9e7ca06500f80192ca2d59))
+* update golang:1.27.5 docker digest to 69a6673 ([#88](https://github.com/dklesev/karpenter-provider-ssh/issues/88)) ([5bd22a5](https://github.com/dklesev/karpenter-provider-ssh/commit/5bd22a574d891734ad6be205f54cda9b63bae6f2))
+
 ## [1.2.6](https://github.com/dklesev/karpenter-provider-ssh/compare/v1.2.5...v1.2.6) (2026-12-09)
 
 
