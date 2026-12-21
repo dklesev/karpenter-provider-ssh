@@ -1,7 +1,7 @@
 # Base images are pinned by digest (tag kept for readability) and bumped with
 # both parts together: golang by Renovate (exact patch tag, in lockstep with
 # go.mod's go line, see .github/renovate.json5), the rest by dependabot.
-FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS builder
 ARG TARGETOS TARGETARCH
 # VERSION is stamped into karpenter's operator version (startup log line).
 ARG VERSION=unspecified
