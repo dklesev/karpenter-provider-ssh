@@ -66,7 +66,7 @@ jobs:
         # (it self-corrects only on the next push, and never auto-closes the bogus
         # one). Forcing the tag at draft time lets release-please find this release
         # and compute the next PR correctly. Keep it as long as `draft: true`.
-        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
