@@ -45,7 +45,7 @@ flowchart LR
    karpenter.sh CRDs, but don't rely on guardrails — know which cluster type
    you're on.)
 2. **Version skew is bounded by the CRD owner.** The shared CRD schema is
-   whatever the owning install applied. This provider's library (v1.14.x) must
+   whatever the owning install applied. This provider's library ([go.mod](https://github.com/dklesev/karpenter-provider-ssh/blob/main/go.mod)) must
    be compatible with it — same-minor or ±1 is safe in practice; check
    release notes on larger skews.
 3. **Keep workloads from leaking across pools.** The AWS pools are usually

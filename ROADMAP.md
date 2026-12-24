@@ -1,9 +1,9 @@
 # Roadmap
 
 No dates, no promises. This is what the project knows it cannot do yet, and the
-order it would fix things in. Priorities follow demand — say so in a
-[Discussion](https://github.com/dklesev/karpenter-provider-ssh/discussions) if
-one of these blocks you.
+order it would fix things in. Priorities follow demand — say so in an
+[issue](https://github.com/dklesev/karpenter-provider-ssh/issues) if one of
+these blocks you.
 
 ## Where it stands
 
@@ -23,7 +23,7 @@ with migration steps, until a battle-tested `v1`.
 | **`Adopt` matches on InternalIP** | the provider finds the joined Node by matching `spec.nodeAddress`/`address` against Node InternalIPs | works for nodeadm/EKS; a host whose node registers a different IP needs `spec.nodeAddress` set explicitly |
 | **no power management** | hosts must be powered on and SSH-reachable while in the pool | the pool is warm by design: membership is the scaling unit, not the machine. BMC/IPMI power control is a different provider |
 | **validation is CEL-only** | no admission webhook | no webhook to operate, no cert rotation, no failure mode where the webhook takes the cluster down. The cost is that some invariants (e.g. a valid `leave` template) are reported on the node class's `Ready` condition instead of rejected at write time |
-| **DRA requests are not modeled** | pods requesting devices via ResourceClaims never trigger a launch (karpenter's `--ignore-dra-requests` defaults to `true`); device-plugin extended resources in `spec.capacity` work normally | karpenter v1.14's DRA support is explicitly pre-GA (the flag exists only until it is), and modeling it for a fixed pool needs per-class device declarations — API surface worth adding once upstream settles |
+| **DRA requests are not modeled** | pods requesting devices via ResourceClaims never trigger a launch (karpenter's `--ignore-dra-requests` defaults to `true`); device-plugin extended resources in `spec.capacity` work normally | karpenter's DRA support is explicitly pre-GA (the flag exists only until it is), and modeling it for a fixed pool needs per-class device declarations — API surface worth adding once upstream settles |
 
 ## Candidates
 
