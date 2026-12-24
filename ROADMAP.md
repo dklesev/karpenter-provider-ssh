@@ -1,9 +1,9 @@
 # Roadmap
 
 No dates, no promises. This is what the project knows it cannot do yet, and the
-order it would fix things in. Priorities follow demand — say so in a
-[Discussion](https://github.com/dklesev/karpenter-provider-ssh/discussions) if
-one of these blocks you.
+order it would fix things in. Priorities follow demand — say so in an
+[issue](https://github.com/dklesev/karpenter-provider-ssh/issues) if one of
+these blocks you.
 
 ## Where it stands
 
