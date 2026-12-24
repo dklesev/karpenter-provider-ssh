@@ -13,6 +13,20 @@ updates:
         patterns:
           - "k8s.io/*"
           - "sigs.k8s.io/*"
+        # Build tools get their own PRs: one that needs a newer k8s minor goes
+        # red alone instead of holding back the group.
+        exclude-patterns:
+          - "sigs.k8s.io/controller-tools"
+          - "sigs.k8s.io/controller-runtime/tools/*"
+    # The k8s minor follows sigs.k8s.io/karpenter: k8s.io/* 0.38 broke karpenter
+    # 1.15.3's own build (#95). Once karpenter's go.mod moves to a newer minor,
+    # its bump raises these too (dependabot runs `go get`, Go picks the highest
+    # required version), so there is nothing to track by hand. Patches still come.
+    ignore:
+      - dependency-name: "k8s.io/*"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "sigs.k8s.io/controller-runtime"
+        update-types: ["version-update:semver-minor"]
     # `deps` cuts a patch release: release-please's default versioning strategy
     # treats deps as patch (alongside feat→minor, fix→patch), so a CVE fix in a
     # vendored module reaches a user's image on the next release PR.
