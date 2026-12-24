@@ -14,7 +14,7 @@ flowchart TB
         direction TB
         subgraph controller["karpenter-provider-ssh (one Pod)"]
             direction TB
-            core["karpenter core v1.14<br>provisioner · disruption · termination · state"]:::dim
+            core["karpenter core<br>provisioner · disruption · termination · state"]:::dim
             cp["CloudProvider (kpssh)<br>Create / Delete / Get / List<br>GetInstanceTypes · RepairPolicies · Reboot"]:::prov
             hp["host provider<br>claim (CAS) · release · probe"]:::prov
             bp["bootstrap provider<br>token mint · cluster-info"]:::prov

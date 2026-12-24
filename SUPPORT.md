@@ -4,7 +4,7 @@
 
 | you have | go to |
 |---|---|
-| a question, a "how do I…", an unsure "is this a bug?" | [GitHub Discussions](https://github.com/dklesev/karpenter-provider-ssh/discussions) |
+| a question, a "how do I…", an unsure "is this a bug?" | [Open an issue](https://github.com/dklesev/karpenter-provider-ssh/issues/new) |
 | a reproducible bug | [Bug report](https://github.com/dklesev/karpenter-provider-ssh/issues/new?template=bug_report.yaml) |
 | a missing capability | [Feature request](https://github.com/dklesev/karpenter-provider-ssh/issues/new?template=feature_request.yaml) |
 | a vulnerability | **not** a public issue — [SECURITY.md](SECURITY.md) |
@@ -35,7 +35,7 @@ before pasting.
 ## Expectations
 
 This is a young project maintained in the open by one person with a day job.
-Issues and discussions are read; nobody is on call. There is no SLA on
+Issues are read; nobody is on call. There is no SLA on
 questions or bugs — the one commitment that does exist is on security reports
 (see [SECURITY.md](SECURITY.md)).
 
@@ -44,5 +44,5 @@ see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Commercial support
 
-None. If you need it, say so in a Discussion — demand is the only signal that
+None. If you need it, say so in an issue — demand is the only signal that
 would change that.

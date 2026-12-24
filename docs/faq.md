@@ -87,7 +87,7 @@ instances cannot yet share a cluster. See
 
 ## Does it support DRA (Dynamic Resource Allocation)?
 
-Not yet. Karpenter v1.14's own DRA support is experimental and **off by
+Not yet. Karpenter's own DRA support is experimental and **off by
 default** (`--ignore-dra-requests`, default `true` — compiled into this
 controller like every other core flag): with the default, a pod requesting
 devices through ResourceClaims is skipped by the provisioner and never
