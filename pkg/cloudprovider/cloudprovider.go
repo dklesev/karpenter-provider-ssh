@@ -108,7 +108,7 @@ func (c *CloudProvider) Create(ctx context.Context, nodeClaim *karpv1.NodeClaim)
 		return nil, err
 	}
 	created := c.instanceToNodeClaim(inst, instanceTypes...)
-	// Core copies these onto the launched NodeClaim; IsDrifted compares them
+	// Core copies these onto the launched NodeClaim; GetDriftStatus compares them
 	// against the nodeclass's current spec.
 	created.Annotations = map[string]string{
 		v1beta1.AnnotationNodeClassHash:        nodeClass.JoinHash(),
@@ -187,29 +187,32 @@ const ProfileDrift cloudprovider.DriftReason = "ProfileDrift"
 // stamped at Create).
 const NodeClassDrift cloudprovider.DriftReason = "NodeClassDrift"
 
-// IsDrifted compares the backing host's install-cache marker
-// ("<profile>@<version>") with the node class's current join profile.
-func (c *CloudProvider) IsDrifted(ctx context.Context, nodeClaim *karpv1.NodeClaim) (cloudprovider.DriftReason, error) {
+// GetDriftStatus compares the backing host's install-cache marker
+// ("<profile>@<version>") with the node class's current join profile, then
+// the nodeclass-hash annotation with the node class's current spec. Drift is
+// always resolved by replacement: a new profile or join config is applied by
+// the install phase on a fresh Create, never by an in-place reboot.
+func (c *CloudProvider) GetDriftStatus(ctx context.Context, nodeClaim *karpv1.NodeClaim) (cloudprovider.DriftStatus, error) {
 	if nodeClaim.Status.ProviderID == "" {
-		return "", nil
+		return cloudprovider.NotDrifted, nil
 	}
 	inst, err := c.instanceProvider.Get(ctx, nodeClaim.Status.ProviderID)
 	if err != nil {
 		if cloudprovider.IsNodeClaimNotFoundError(err) {
-			return "", nil
+			return cloudprovider.NotDrifted, nil
 		}
-		return "", err
+		return cloudprovider.DriftStatus{}, err
 	}
 	nodeClass, err := c.nodeClassByRef(ctx, nodeClaim.Spec.NodeClassRef)
 	if err != nil {
-		return "", fmt.Errorf("resolving node class, %w", err)
+		return cloudprovider.DriftStatus{}, fmt.Errorf("resolving node class, %w", err)
 	}
 	prof := &v1beta1.SSHJoinProfile{}
 	if err := c.kubeClient.Get(ctx, types.NamespacedName{Name: nodeClass.Spec.JoinProfileRef.Name}, prof); err != nil {
-		return "", fmt.Errorf("resolving join profile, %w", err)
+		return cloudprovider.DriftStatus{}, fmt.Errorf("resolving join profile, %w", err)
 	}
 	if inst.InstalledProfile != "" && inst.InstalledProfile != profile.InstalledMarker(prof) {
-		return ProfileDrift, nil
+		return replace(ProfileDrift), nil
 	}
 	// Static drift on join-affecting nodeclass fields. Claims without the
 	// annotation (pre-upgrade) or with a different hash version abstain —
@@ -217,9 +220,13 @@ func (c *CloudProvider) IsDrifted(ctx context.Context, nodeClaim *karpv1.NodeCla
 	stamped := nodeClaim.Annotations[v1beta1.AnnotationNodeClassHash]
 	version := nodeClaim.Annotations[v1beta1.AnnotationNodeClassHashVersion]
 	if stamped != "" && version == v1beta1.NodeClassHashVersion && stamped != nodeClass.JoinHash() {
-		return NodeClassDrift, nil
+		return replace(NodeClassDrift), nil
 	}
-	return "", nil
+	return cloudprovider.NotDrifted, nil
+}
+
+func replace(reason cloudprovider.DriftReason) cloudprovider.DriftStatus {
+	return cloudprovider.DriftStatus{Action: cloudprovider.ReplaceNode, Reason: reason}
 }
 
 // RepairPolicies reboots a node reporting NotReady in place (kubelet alive —
@@ -257,8 +264,9 @@ func (c *CloudProvider) RepairPolicies() []cloudprovider.RepairPolicy {
 // Reboot implements cloudprovider.CloudProvider by running the host
 // profile's reboot phase. operationID is unused: SSH has no request
 // idempotency, and core's bootID check already keeps a retry from rebooting
-// twice outside a narrow controller-restart race (accepted upstream).
-func (c *CloudProvider) Reboot(ctx context.Context, nodeClaim *karpv1.NodeClaim, _ string) error {
+// twice outside a narrow controller-restart race (accepted upstream). reason
+// is unused: GetDriftStatus never asks for an in-place drift reboot.
+func (c *CloudProvider) Reboot(ctx context.Context, nodeClaim *karpv1.NodeClaim, _ string, _ karpv1.DisruptionReason) error {
 	if nodeClaim.Status.ProviderID == "" {
 		return cloudprovider.NewNodeClaimNotFoundError(fmt.Errorf("nodeclaim %s has no providerID", nodeClaim.Name))
 	}

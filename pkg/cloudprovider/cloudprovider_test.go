@@ -69,38 +69,38 @@ func driftFixture(t *testing.T, installed string) (*CloudProvider, *karpv1.NodeC
 	return cp, nc
 }
 
-func TestIsDrifted(t *testing.T) {
+func TestGetDriftStatus(t *testing.T) {
 	t.Run("marker matches", func(t *testing.T) {
 		cp, nc := driftFixture(t, "prof@2")
-		reason, err := cp.IsDrifted(context.Background(), nc)
-		if err != nil || reason != "" {
-			t.Fatalf("reason=%q err=%v", reason, err)
+		status, err := cp.GetDriftStatus(context.Background(), nc)
+		if err != nil || status != cloudprovider.NotDrifted {
+			t.Fatalf("status=%+v err=%v", status, err)
 		}
 	})
 
 	t.Run("profile version bumped", func(t *testing.T) {
 		cp, nc := driftFixture(t, "prof@1")
-		reason, err := cp.IsDrifted(context.Background(), nc)
-		if err != nil || reason != ProfileDrift {
-			t.Fatalf("reason=%q err=%v, want ProfileDrift", reason, err)
+		status, err := cp.GetDriftStatus(context.Background(), nc)
+		if err != nil || status != (cloudprovider.DriftStatus{Action: cloudprovider.ReplaceNode, Reason: ProfileDrift}) {
+			t.Fatalf("status=%+v err=%v, want ReplaceNode ProfileDrift", status, err)
 		}
 	})
 
 	t.Run("no providerID yet", func(t *testing.T) {
 		cp, nc := driftFixture(t, "prof@1")
 		nc.Status.ProviderID = ""
-		reason, err := cp.IsDrifted(context.Background(), nc)
-		if err != nil || reason != "" {
-			t.Fatalf("reason=%q err=%v", reason, err)
+		status, err := cp.GetDriftStatus(context.Background(), nc)
+		if err != nil || status != cloudprovider.NotDrifted {
+			t.Fatalf("status=%+v err=%v", status, err)
 		}
 	})
 
 	t.Run("instance gone", func(t *testing.T) {
 		cp, nc := driftFixture(t, "")
 		cp.instanceProvider = &fakeInstances{err: cloudprovider.NewNodeClaimNotFoundError(context.DeadlineExceeded)}
-		reason, err := cp.IsDrifted(context.Background(), nc)
-		if err != nil || reason != "" {
-			t.Fatalf("reason=%q err=%v", reason, err)
+		status, err := cp.GetDriftStatus(context.Background(), nc)
+		if err != nil || status != cloudprovider.NotDrifted {
+			t.Fatalf("status=%+v err=%v", status, err)
 		}
 	})
 
@@ -111,9 +111,9 @@ func TestIsDrifted(t *testing.T) {
 			v1beta1.AnnotationNodeClassHash:        "0000000000000000",
 			v1beta1.AnnotationNodeClassHashVersion: v1beta1.NodeClassHashVersion,
 		}
-		reason, err := cp.IsDrifted(context.Background(), nc)
-		if err != nil || reason != NodeClassDrift {
-			t.Fatalf("reason=%q err=%v, want NodeClassDrift", reason, err)
+		status, err := cp.GetDriftStatus(context.Background(), nc)
+		if err != nil || status != (cloudprovider.DriftStatus{Action: cloudprovider.ReplaceNode, Reason: NodeClassDrift}) {
+			t.Fatalf("status=%+v err=%v, want ReplaceNode NodeClassDrift", status, err)
 		}
 	})
 
@@ -126,9 +126,9 @@ func TestIsDrifted(t *testing.T) {
 			v1beta1.AnnotationNodeClassHash:        nodeClass.JoinHash(),
 			v1beta1.AnnotationNodeClassHashVersion: v1beta1.NodeClassHashVersion,
 		}
-		reason, err := cp.IsDrifted(context.Background(), nc)
-		if err != nil || reason != "" {
-			t.Fatalf("reason=%q err=%v", reason, err)
+		status, err := cp.GetDriftStatus(context.Background(), nc)
+		if err != nil || status != cloudprovider.NotDrifted {
+			t.Fatalf("status=%+v err=%v", status, err)
 		}
 	})
 
@@ -138,17 +138,17 @@ func TestIsDrifted(t *testing.T) {
 			v1beta1.AnnotationNodeClassHash:        "0000000000000000",
 			v1beta1.AnnotationNodeClassHashVersion: "v0",
 		}
-		reason, err := cp.IsDrifted(context.Background(), nc)
-		if err != nil || reason != "" {
-			t.Fatalf("reason=%q err=%v, want abstain on version mismatch", reason, err)
+		status, err := cp.GetDriftStatus(context.Background(), nc)
+		if err != nil || status != cloudprovider.NotDrifted {
+			t.Fatalf("status=%+v err=%v, want abstain on version mismatch", status, err)
 		}
 	})
 
 	t.Run("unstamped pre-upgrade claim abstains", func(t *testing.T) {
 		cp, nc := driftFixture(t, "prof@2")
-		reason, err := cp.IsDrifted(context.Background(), nc)
-		if err != nil || reason != "" {
-			t.Fatalf("reason=%q err=%v, want abstain without annotation", reason, err)
+		status, err := cp.GetDriftStatus(context.Background(), nc)
+		if err != nil || status != cloudprovider.NotDrifted {
+			t.Fatalf("status=%+v err=%v, want abstain without annotation", status, err)
 		}
 	})
 }
