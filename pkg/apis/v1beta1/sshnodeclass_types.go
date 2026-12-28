@@ -252,7 +252,7 @@ const (
 	TerminationFinalizer = "karpenter.dklesev.github.io/termination"
 
 	// AnnotationNodeClassHash is stamped onto NodeClaims at Create with the
-	// nodeclass's JoinHash; IsDrifted compares it against the current spec so
+	// nodeclass's JoinHash; GetDriftStatus compares it against the current spec so
 	// join-affecting nodeclass edits roll existing nodes.
 	AnnotationNodeClassHash = "karpenter.dklesev.github.io/nodeclass-hash"
 	// AnnotationNodeClassHashVersion versions the hash algorithm; on mismatch

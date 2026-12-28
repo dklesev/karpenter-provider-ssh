@@ -386,7 +386,7 @@ func TestReboot(t *testing.T) {
 	// Same contract as Delete: a claim that never launched has no host.
 	t.Run("empty providerID is NodeClaimNotFound", func(t *testing.T) {
 		f := newContractFixture(t, true)
-		err := f.cp.Reboot(context.Background(), contractNodeClaim(), "op-1")
+		err := f.cp.Reboot(context.Background(), contractNodeClaim(), "op-1", "")
 		if !cloudprovider.IsNodeClaimNotFoundError(err) {
 			t.Fatalf("want NodeClaimNotFoundError, got %v", err)
 		}
@@ -399,7 +399,7 @@ func TestReboot(t *testing.T) {
 		f := newContractFixture(t, true)
 		nc := contractNodeClaim()
 		nc.Status.ProviderID = "kpssh://kpssh-system/host-a"
-		if err := f.cp.Reboot(context.Background(), nc, "op-1"); err != nil {
+		if err := f.cp.Reboot(context.Background(), nc, "op-1", ""); err != nil {
 			t.Fatalf("Reboot: %v", err)
 		}
 		if len(f.instances.rebooted) != 1 || f.instances.rebooted[0] != nc.Status.ProviderID {
