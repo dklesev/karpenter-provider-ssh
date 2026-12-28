@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [1.2.9](https://github.com/dklesev/karpenter-provider-ssh/compare/v1.2.8...v1.2.9) (2026-12-28)
+
+
+### Dependencies
+
+* bump sigs.k8s.io/karpenter to v1.16.0 ([#108](https://github.com/dklesev/karpenter-provider-ssh/issues/108)) ([caa50f7](https://github.com/dklesev/karpenter-provider-ssh/commit/caa50f7fdeb022fe05cbc9d1a43dae6f1ac1801b))
+
 ## [1.2.8](https://github.com/dklesev/karpenter-provider-ssh/compare/v1.2.7...v1.2.8) (2026-12-24)
 
 
